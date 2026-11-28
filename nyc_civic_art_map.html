@@ -743,7 +743,7 @@ map.getPane('ripplePane').style.pointerEvents = 'none';
 map.getPane('ripplePane').appendChild(rippleCanvas);
 const rctx = rippleCanvas.getContext('2d');
 const stillOnly = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GLOW_TO = '#00A86B', LIFE = 5200, REACH = 46, EVERY = 900, MAX_TITLES = 6, HALO = 30;
+const GLOW_TO = '#00A86B', LIFE = 5200, REACH = 46, EVERY = 900, MAX_TITLES = 6, HALO = 84;
 let rippleDots = [], lastSpawn = 0;
 const titles = [], glowing = new Set();
 // the art titles use the same type as the small notes in the side columns
@@ -803,7 +803,7 @@ const haloSprite = (() => {
   c.width = c.height = HALO * r;
   const g = c.getContext('2d'); g.scale(r, r);
   g.fillStyle = HOVER;
-  for (let x = 2; x < HALO; x += 4) for (let y = 2; y < HALO; y += 4) { g.beginPath(); g.arc(x, y, 1.1, 0, 6.2832); g.fill(); }
+  for (let x = 6; x < HALO; x += 12) for (let y = 6; y < HALO; y += 12) { g.beginPath(); g.arc(x, y, 3.5, 0, 6.2832); g.fill(); }
   g.globalCompositeOperation = 'destination-in';   // fade the dots out toward the edge
   const f = g.createRadialGradient(HALO / 2, HALO / 2, 0, HALO / 2, HALO / 2, HALO / 2);
   f.addColorStop(0.45, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)');
