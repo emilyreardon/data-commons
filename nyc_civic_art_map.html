@@ -184,7 +184,7 @@
   <div id="info">
     <div class="intro block" id="intro">
       <p class="small-screen-note">Best explored on a larger screen.</p>
-      <p class="ask"><mark>What would it take for you to imagine a different future, and help make it?</mark></p>
+      <p class="ask"><mark>Find your neighborhood. How much art is there, how many people voted? Then pick one way below to change it.</mark></p>
       <p>Our lives and our democracy run on technology built by a few private companies designed for profit. Artists have long instigated change by helping to envision alternate futures to those that otherwise feel inevitable. I believe Public Art can have a direct impact on public democracy, and that it might ignite the reimagining and rebuilding we need.</p>
       <p>This visualization on purpose doesn’t show any connection between public art and civic engagement; it uses both open data sets to propose art as one way forward when it’s hard to see where we are going. Turnout is shaped by oppression, racism, poverty, weak labor protections, and whether people believe they have power. Art can expose that; changed minds and votes change it.</p>
       <p>Lighter districts voted less; each glowing dot is public art.</p>
@@ -565,8 +565,8 @@ function showSourceCitywide(src) {
   artLayer = L.layerGroup();
   const cache = src === 'OpenStreetMap' ? artworkCache : cityArtCache;
   for (const list of Object.values(cache)) for (const item of list) {
-    if (src === 'OpenStreetMap') artLayer.addLayer(osmDot(item.el, 4));
-    else if (item.source === src) artLayer.addLayer(cityDot(item, 4));
+    if (src === 'OpenStreetMap') artLayer.addLayer(osmDot(item.el, 6));
+    else if (item.source === src) artLayer.addLayer(cityDot(item, 6));
   }
   artLayer.addTo(map);
 }
@@ -655,8 +655,8 @@ function showArtworkForCD(cdLayer, key, bName, distN) {
   const els = artworkCache[key] || [];
   sourceFilter = null; markKey();
   artLayer = L.layerGroup();
-  els.forEach(({ el }) => artLayer.addLayer(osmDot(el, 9)));
-  (cityArtCache[key] || []).forEach(a => artLayer.addLayer(cityDot(a, 9)));
+  els.forEach(({ el }) => artLayer.addLayer(osmDot(el, 13)));
+  (cityArtCache[key] || []).forEach(a => artLayer.addLayer(cityDot(a, 13)));
   artLayer.addTo(map);
   cdLayer.setPopupContent(popupHTML(bName, distN, key, els.length));
 }
@@ -743,7 +743,7 @@ map.getPane('ripplePane').style.pointerEvents = 'none';
 map.getPane('ripplePane').appendChild(rippleCanvas);
 const rctx = rippleCanvas.getContext('2d');
 const stillOnly = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const GLOW_TO = '#00A86B', LIFE = 5200, REACH = 46, EVERY = 900, MAX_TITLES = 6, HALO = 84;
+const GLOW_TO = '#00A86B', LIFE = 5200, REACH = 46, EVERY = 900, MAX_TITLES = 6, HALO = 168;
 let rippleDots = [], lastSpawn = 0;
 const titles = [], glowing = new Set();
 // the art titles use the same type as the small notes in the side columns
@@ -803,7 +803,7 @@ const haloSprite = (() => {
   c.width = c.height = HALO * r;
   const g = c.getContext('2d'); g.scale(r, r);
   g.fillStyle = HOVER;
-  for (let x = 6; x < HALO; x += 12) for (let y = 6; y < HALO; y += 12) { g.beginPath(); g.arc(x, y, 3.5, 0, 6.2832); g.fill(); }
+  for (let x = 8.5; x < HALO; x += 17) for (let y = 8.5; y < HALO; y += 17) { g.beginPath(); g.arc(x, y, 5, 0, 6.2832); g.fill(); }
   g.globalCompositeOperation = 'destination-in';   // fade the dots out toward the edge
   const f = g.createRadialGradient(HALO / 2, HALO / 2, 0, HALO / 2, HALO / 2, HALO / 2);
   f.addColorStop(0.45, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)');
@@ -868,11 +868,11 @@ function frame(t) {
   // all the art, small and still, when nothing is chosen (a choice draws its own, bigger dots)
   if (!sourceFilter && !_selectedLayer) {
     rctx.globalAlpha = 0.9;
-    for (const d of dots) { rctx.fillStyle = d.color; rctx.beginPath(); rctx.arc(d.p.x, d.p.y, 2.2, 0, 6.2832); rctx.fill(); }
+    for (const d of dots) { rctx.fillStyle = d.color; rctx.beginPath(); rctx.arc(d.p.x, d.p.y, 3.5, 0, 6.2832); rctx.fill(); }
     rctx.globalAlpha = 1;
   }
   // the chosen art dot breathes inside a yellow cloud
-  if (chosenArt && map.hasLayer(chosenArt)) drawHalos(t, [{ p: map.latLngToContainerPoint(chosenArt.getLatLng()) }], Math.max(1, chosenArt._r / 5));
+  if (chosenArt && map.hasLayer(chosenArt)) drawHalos(t, [{ p: map.latLngToContainerPoint(chosenArt.getLatLng()) }], Math.max(1, chosenArt._r / 7.25));
   if (stillOnly) return;
 
   // titles drift out of their dots, one after another, then fade
